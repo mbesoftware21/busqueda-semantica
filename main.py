@@ -19,8 +19,6 @@ from openai import OpenAI
 # ---------------------------
 OPENAI_API_KEY = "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"
 DATABASE_URL = "postgresql://neondb_owner:npg_XIywpA97uQBP@ep-winter-waterfall-aenrws1g-pooler.c-2.us-east-2.aws.neon.tech/neondb?sslmode=require"
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-DATABASE_URL = os.getenv("DATABASE_URL")
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 
