@@ -1,0 +1,6 @@
+fastapi
+pydantic
+asyncpg
+sentence-transformers
+langgraph
+openai
