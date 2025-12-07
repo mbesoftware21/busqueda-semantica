@@ -1,1 +1,9 @@
+# Ignorar archivos de configuración local
 .env
+
+# Ignorar caché de Python
+__pycache__/
+
+# Ignorar caché de Node/pnpm/npm si aplica
+node_modules/
+dist/
