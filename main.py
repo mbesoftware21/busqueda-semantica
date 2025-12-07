@@ -8,15 +8,11 @@ from typing import TypedDict, Annotated, List, Optional
 from operator import add
 from fastapi import FastAPI
 from pydantic import BaseModel
-from dotenv import load_dotenv
 
 import asyncpg
 from sentence_transformers import SentenceTransformer
 from langgraph.graph import StateGraph, START, END
 from openai import OpenAI
-
-# Cargar variables de entorno desde .env
-load_dotenv()
 
 # ---------------------------
 # CONFIG
