@@ -1,5 +1,5 @@
 # -----------------------------------------
-# agent_graph_db_fastapi.py (CORREGIDO)
+# agent_graph_db_fastapi.py  (CORREGIDO)
 # -----------------------------------------
 
 import os
@@ -8,24 +8,19 @@ from typing import TypedDict, Annotated, List, Optional
 from operator import add
 from fastapi import FastAPI
 from pydantic import BaseModel
-
-# 🔴 NUEVA IMPORTACIÓN
-from dotenv import load_dotenv # type: ignore # Usamos type: ignore si no está en stub
+from dotenv import load_dotenv
 
 import asyncpg
 from sentence_transformers import SentenceTransformer
 from langgraph.graph import StateGraph, START, END
 from openai import OpenAI
 
+# Cargar variables de entorno desde .env
+load_dotenv()
+
 # ---------------------------
 # CONFIG
 # ---------------------------
-
-# 🔴 CARGAR VARIABLES DEL .ENV
-load_dotenv() 
-
-# 🔴 OBTENER VARIABLES DEL ENTORNO
-# Usamos os.getenv() para obtener las variables del entorno (que dotenv acaba de cargar)
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 DATABASE_URL = os.getenv("DATABASE_URL")
 
