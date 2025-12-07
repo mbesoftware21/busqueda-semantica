@@ -1,5 +1,5 @@
 # -----------------------------------------
-# agent_graph_db_fastapi.py  (CORREGIDO)
+# agent_graph_db_fastapi.py (CORREGIDO)
 # -----------------------------------------
 
 import os
@@ -9,6 +9,9 @@ from operator import add
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+# 🔴 NUEVA IMPORTACIÓN
+from dotenv import load_dotenv # type: ignore # Usamos type: ignore si no está en stub
+
 import asyncpg
 from sentence_transformers import SentenceTransformer
 from langgraph.graph import StateGraph, START, END
@@ -17,8 +20,14 @@ from openai import OpenAI
 # ---------------------------
 # CONFIG
 # ---------------------------
-OPENAI_API_KEY = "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"
-DATABASE_URL = "postgresql://neondb_owner:npg_XIywpA97uQBP@ep-winter-waterfall-aenrws1g-pooler.c-2.us-east-2.aws.neon.tech/neondb?sslmode=require"
+
+# 🔴 CARGAR VARIABLES DEL .ENV
+load_dotenv() 
+
+# 🔴 OBTENER VARIABLES DEL ENTORNO
+# Usamos os.getenv() para obtener las variables del entorno (que dotenv acaba de cargar)
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 
